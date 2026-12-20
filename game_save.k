@@ -1,7 +1,7 @@
 namespace game_save;
 
 import std;
-import .internal.core;
+import .internal.game_save_core;
 
 struct SaveHeader {
     src_ver:    i64 = 1,
@@ -26,14 +26,14 @@ fn save_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn expected_checksum(ver: i64, score: i64) -> i64 {
-    return core::save_checksum(ver, score);
+    return game_save_core::save_checksum(ver, score);
 }
 
 fn migrate_save(req: SaveHeader&) -> MigrateResult {
     if req.src_ver <= 0 || req.src_ver > req.target_ver || req.target_ver > 3 {
         return MigrateResult { ok: false, rc: 1, .. };
     }
-    if req.checksum != core::save_checksum(req.src_ver, req.score) {
+    if req.checksum != game_save_core::save_checksum(req.src_ver, req.score) {
         return MigrateResult { ok: false, rc: 2, .. };
     }
     let steps = req.target_ver - req.src_ver;
@@ -42,6 +42,6 @@ fn migrate_save(req: SaveHeader&) -> MigrateResult {
         rc:            0,
         new_ver:       req.target_ver,
         steps_applied: steps,
-        new_checksum:  core::save_checksum(req.target_ver, req.score),
+        new_checksum:  game_save_core::save_checksum(req.target_ver, req.score),
     };
 }

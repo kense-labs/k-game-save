@@ -1,4 +1,4 @@
-namespace core;
+namespace game_save_core;
 
 import std;
 
