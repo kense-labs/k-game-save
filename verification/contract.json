@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 存档版本前向迁移器(v1->v2->v3)，校验源存档校验和并严格禁止降级或未知未来版本号迁移。",
+  "domain": "源版本(0..5)、目标版本(3)与校验和匹配共 20 组存档迁移验证。",
+  "mutant": [
+    "    if req.src_ver <= 0 || req.src_ver > req.target_ver || req.target_ver > 3 {",
+    "    if req.src_ver <= 0 || req.target_ver > 3 {"
+  ]
+}
