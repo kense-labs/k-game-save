@@ -1,6 +1,6 @@
 # k-game-save
 
-K1536 · 存档迁移 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1536 · 存档迁移 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 存档版本前向迁移器(v1->v2->v3)，校验源存档校验和并严格禁止降级或未知未来版本号迁移。
 
@@ -11,7 +11,7 @@ K1536 · 存档迁移 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import game_save;`：
 
 ```sh
-k add kense-labs/k-game-save --version "^0.1.0"
+k add kense-labs/k-game-save --version "^0.1.1"
 k lock
 k audit
 ```
