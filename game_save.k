@@ -18,18 +18,18 @@ struct MigrateResult {
     new_checksum:  i64  = 0,
 }
 
-fn save_diagnostic(rc: i64) -> const u8[:] {
+inline fn save_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_or_downgrade_version"; }
     if rc == 2 { return "save_checksum_mismatch"; }
     return "unknown_error";
 }
 
-fn expected_checksum(ver: i64, score: i64) -> i64 {
+inline fn expected_checksum(ver: i64, score: i64) -> i64 {
     return game_save_core::save_checksum(ver, score);
 }
 
-fn migrate_save(req: SaveHeader&) -> MigrateResult {
+inline fn migrate_save(req: SaveHeader&) -> MigrateResult {
     if req.src_ver <= 0 || req.src_ver > req.target_ver || req.target_ver > 3 {
         return MigrateResult { ok: false, rc: 1, .. };
     }
